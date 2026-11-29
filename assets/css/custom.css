@@ -777,3 +777,88 @@ section.portfolio .portfolio-card {
     animation: none;
   }
 }
+/*--------------------------------------------------------------
+# LD11: Kontaktų forma
+--------------------------------------------------------------*/
+.contact .contact-form .form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: color-mix(in srgb, var(--default-color), transparent 15%);
+}
+
+.contact .contact-form .form-control {
+  color: var(--default-color);
+  background-color: color-mix(in srgb, var(--background-color), transparent 40%);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%);
+  border-radius: 10px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact .contact-form .form-control:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color), transparent 75%);
+}
+
+/* Klaidos (validacija realiu laiku) */
+.contact .contact-form .form-control.is-invalid {
+  border-color: #ef4444;
+  background-image: none;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.contact .field-error {
+  min-height: 1.2rem;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: #f87171;
+}
+
+/* Mygtukai */
+.contact .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.contact .form-actions .btn:disabled {
+  background: color-mix(in srgb, var(--default-color), transparent 80%);
+  color: color-mix(in srgb, var(--default-color), transparent 50%);
+  border-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.contact .form-actions .btn-clear {
+  background: transparent;
+  color: color-mix(in srgb, var(--accent-color), #fff 35%);
+  border: 2px solid color-mix(in srgb, var(--accent-color), transparent 40%);
+  box-shadow: none;
+}
+
+/* Rezultatų sritis */
+.contact .form-output {
+  margin-top: 1.75rem;
+  padding: 1.25rem 1.5rem;
+  background: color-mix(in srgb, var(--accent-color), transparent 90%);
+  border-left: 4px solid var(--accent-color);
+  border-radius: 10px;
+}
+
+.contact .form-output p {
+  margin: 0 0 0.35rem;
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.contact .form-output .form-average {
+  margin: 0.75rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 80%);
+  font-style: normal;
+  font-weight: 700;
+  color: var(--heading-color);
+}
