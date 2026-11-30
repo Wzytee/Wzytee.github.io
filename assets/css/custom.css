@@ -16,10 +16,14 @@
   --nav-dropdown-hover-color: #8fa6f6;
 
   /* extra tokens used only in this file */
-  --accent-2: #8b7cf6;            /* violet partner for gradients */
-  --radius: 16px;                 /* one roundness for all blocks */
+  --accent-2: #8b7cf6;
+  --radius: 16px;
   --shadow-soft: 0 8px 24px rgba(4, 7, 18, 0.35);
   --shadow-lift: 0 14px 34px color-mix(in srgb, var(--accent-color), transparent 72%);
+
+  /* 2a. Font family (main.css reads these variables) */
+  --default-font: "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --heading-font: "Merriweather", Georgia, serif;
 }
 
 .light-background {
@@ -30,12 +34,6 @@
 /*--------------------------------------------------------------
 # 2. Typography
 --------------------------------------------------------------*/
-
-/* 2a. Font family (main.css reads these variables) */
-:root {
-  --default-font: "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --heading-font: "Merriweather", Georgia, serif;
-}
 
 /* 2b. Headings */
 h1 {
@@ -210,8 +208,7 @@ section.portfolio .portfolio-card {
   }
 }
 
-/* 4b. Content blocks: border, radius, shadow
-   (same border recipe main.css uses for .skill-item) */
+/* 4b. Content blocks: border, radius, shadow */
 .about .skill-item,
 .skills .skill-box,
 .services .service-item,
@@ -242,7 +239,7 @@ section.portfolio .portfolio-card {
    (1) Header / navigation bar   (2) Progress bars
 --------------------------------------------------------------*/
 
-/* 5-1. Header: works with main.css's scroll behavior */
+/* 5-1. Header */
 .header,
 .scrolled .header {
   --background-color: rgba(10, 14, 27, 0.82);
@@ -253,7 +250,7 @@ section.portfolio .portfolio-card {
   box-shadow: 0 6px 20px rgba(4, 7, 18, 0.45);
 }
 
-/* 5-2. Progress bars: keeps main.css width animation untouched */
+/* 5-2. Progress bars */
 .progress {
   height: 14px;
   background-color: color-mix(in srgb, var(--accent-color), transparent 88%);
@@ -267,6 +264,7 @@ section.portfolio .portfolio-card {
   border-radius: 6px;
   box-shadow: 0 0 12px color-mix(in srgb, var(--accent-color), transparent 55%);
 }
+
 /*--------------------------------------------------------------
 # Sąrašų stiliai (services.html)
 --------------------------------------------------------------*/
@@ -345,21 +343,21 @@ section.portfolio .portfolio-card {
 
 .services .service-content ul ul > li::before {
   content: "\F287"; /* Bootstrap Icons: dot */
-  top: 0.15rem;
-  font-size: 1.1rem;
+  top: 0.2rem;
+  font-size: 0.7rem;
   color: color-mix(in srgb, var(--accent-color), #fff 30%);
 }
 
 /*--------------------------------------------------------------
 # Lentelės stiliai (services.html)
 --------------------------------------------------------------*/
-.services-table {
+.services .services-table {
   width: 100%;
   border-collapse: collapse;
 }
 
 /* 2a. Antraštinė eilutė: išsiskiria iš duomenų */
-.services-table thead th {
+.services .services-table thead th {
   background: linear-gradient(90deg, var(--accent-color), var(--accent-2));
   color: var(--contrast-color);
   font-family: var(--heading-font);
@@ -370,31 +368,31 @@ section.portfolio .portfolio-card {
 }
 
 /* 2c. Vienodi vidiniai tarpai ir turinio lygiavimas centre */
-.services-table th,
-.services-table td {
+.services .services-table th,
+.services .services-table td {
   padding: 1rem 1.25rem;
   text-align: center;
   vertical-align: middle;
 }
 
 /* 2b. „Zebra“ stilius */
-.services-table tbody tr:nth-child(odd) {
+.services .services-table tbody tr:nth-child(odd) {
   background-color: color-mix(in srgb, var(--accent-color), transparent 92%);
 }
 
-.services-table tbody tr:nth-child(even) {
+.services .services-table tbody tr:nth-child(even) {
   background-color: color-mix(in srgb, var(--surface-color), #000 20%);
 }
 
 /* 2b. Eilutės :hover efektas */
-.services-table tbody tr {
-  transition: background-color 0.25s ease, transform 0.25s ease;
+.services .services-table tbody tr {
+  transition: background-color 0.25s ease;
 }
 
-.services-table tbody tr:hover {
+.services .services-table tbody tr:hover {
   background-color: color-mix(in srgb, var(--accent-color), transparent 75%);
-  transform: scale(1.01);
 }
+
 /*--------------------------------------------------------------
 # LD10: Kompetencijų pažangos modulis (competence.html)
 --------------------------------------------------------------*/
@@ -487,7 +485,7 @@ section.portfolio .portfolio-card {
   color: var(--kp-done);
 }
 
-/* 4. Progreso juosta (reikšmė nustatoma čia; JS ją keis 12 LD) */
+/* 4. Progreso juosta */
 .competence .kp-progress-head {
   display: flex;
   justify-content: space-between;
@@ -704,7 +702,7 @@ section.portfolio .portfolio-card {
 
 .about-shapes .shape {
   position: absolute;
-  opacity: 0.35;
+  opacity: 0.6;
 }
 
 /* apskritimas: plūduriavimas */
@@ -777,6 +775,7 @@ section.portfolio .portfolio-card {
     animation: none;
   }
 }
+
 /*--------------------------------------------------------------
 # LD11: Kontaktų forma
 --------------------------------------------------------------*/
